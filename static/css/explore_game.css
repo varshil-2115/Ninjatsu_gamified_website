@@ -9,10 +9,9 @@ body {
   display: flex;
   flex-direction: column;
 
-  background:
-    url("ninja_bg2.jpg");
+  background-image: url("/static/image/badge2.jpg");
   background-size: cover;
-  color: #efc728;
+  /* color: #efc728; */
 }
 
 

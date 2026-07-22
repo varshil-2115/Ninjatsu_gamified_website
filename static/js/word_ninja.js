@@ -7,15 +7,15 @@ const submitBtn = document.getElementById('submit-btn');
 const rewardPopup = document.getElementById('reward-popup');
 const popupNext = document.getElementById('popup-next');
 
-// Words list with high-quality icons or clear text hints
+// Pure file names likhein (Path HTML se dynamic aayega)
 const words = [
-  { word: 'TREE', hint: '🌳' },
-  { word: 'APPLE', hint: '🍎' },
-  { word: 'NINJA', hint: '🥷' },
-  { word: 'CAT', hint: '🐱' },
-  { word: 'SUN', hint: '☀️' },
-  { word: 'FISH', hint: '🐟' },
-  { word: 'BEE', hint: '🐝' }
+  { word: 'TREE', imageFile: 'tree.gif' },
+  { word: 'APPLE', imageFile: 'apple.gif' },
+  { word: 'NINJA', imageFile: 'ninja.gif' },
+  { word: 'CAT', imageFile: 'cat.gif' },
+  { word: 'SUN', imageFile: 'sun.gif' },
+  { word: 'FISH', imageFile: 'fish.gif' },
+  { word: 'BEE', imageFile: 'bee.gif' }
 ];
 
 let correctWord;
@@ -26,15 +26,24 @@ function pickWord() {
   correctWord = chosen.word;
   currentWord = Array(correctWord.length).fill('_');
   
-  // Set emoji badge/sticker or gif hint
-  hintImg.style.display = 'block';
-  hintImg.alt = chosen.hint; 
-  
-  // Custom cool trick: hintImg ki jagah simple text ya large emoji use kar sakte hain
-  feedback.innerHTML = `<span style="font-size: 40px;">${chosen.hint}</span> Find this word!`;
-  feedback.style.color = '#fff';
+  if (hintImg) {
+    // Dynamic Base Path + File Name
+    const fullImagePath = staticImageBase + chosen.imageFile;
+    hintImg.src = fullImagePath;
+    hintImg.style.display = 'block';
 
-  // Reveal 1 random letter initially for kids help
+    // Debugging Error Handler
+    hintImg.onerror = function() {
+      console.error("Image missing at path:", fullImagePath);
+      feedback.textContent = "Image not found! Check file name: " + chosen.imageFile;
+      feedback.style.color = '#ef4444';
+    };
+  }
+  
+  feedback.textContent = 'Guess the word for this image!';
+  feedback.style.color = '#efc728';
+
+  // Reveal 1 random letter
   const randomIdx = Math.floor(Math.random() * correctWord.length);
   currentWord[randomIdx] = correctWord[randomIdx];
 
@@ -76,49 +85,36 @@ function checkLetter(letter, btn) {
   btn.disabled = true;
 
   if (found) {
-    btn.style.background = '#4ade80'; // Sweet friendly green
-    btn.style.transform = 'scale(0.95)';
+    btn.style.background = '#22c55e';
     feedback.textContent = 'Wow! Right choice! ⭐';
-    feedback.style.color = '#4ade80';
+    feedback.style.color = '#22c55e';
   } else {
-    btn.style.background = '#f87171'; // Pastel soft red
+    btn.style.background = '#ef4444';
     feedback.textContent = 'Oops! Try another letter! 💕';
-    feedback.style.color = '#f87171';
+    feedback.style.color = '#ef4444';
   }
 
   updateWordDisplay();
 }
 
-// SUBMIT AT_TACK -> BACKEND REWARD FIX
+// "Check My Word!" click event
 submitBtn.addEventListener('click', () => {
   if (!currentWord.includes('_')) {
-    
-    // BACKEND SE CONNECT KARNE KE LIYE FETCH CALL
     fetch('/api/update-xp', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        xp: 10,
-        game_name: 'Word Ninja'
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ xp: 10, game_name: 'Word Ninja' })
     })
-    .then(response => response.get_json ? response.get_json() : response.json())
+    .then(response => response.json ? response.json() : response)
     .then(data => {
-      if (data.status === 'success') {
-        // Show reward popup smoothly
-        rewardPopup.style.display = 'flex';
-      } else {
-        alert("Please login first to save your scores!");
-      }
+      rewardPopup.classList.remove('hidden');
+      rewardPopup.style.display = 'flex';
     })
     .catch(err => {
-      console.error("XP update failed:", err);
-      // Agar backend issue ho tab bhi bacchon ka dil nahi todenge, popup dikha denge
+      console.error("XP update error:", err);
+      rewardPopup.classList.remove('hidden');
       rewardPopup.style.display = 'flex';
     });
-
   } else {
     feedback.textContent = 'Fill all the missing blanks first! 🤗';
     feedback.style.color = '#facc15';
@@ -126,9 +122,10 @@ submitBtn.addEventListener('click', () => {
 });
 
 popupNext.addEventListener('click', () => {
+  rewardPopup.classList.add('hidden');
   rewardPopup.style.display = 'none';
   pickWord();
 });
 
-// Start game initially
+// Start game
 pickWord();

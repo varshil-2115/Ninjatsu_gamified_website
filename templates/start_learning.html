@@ -59,28 +59,28 @@
 
         <section class="levels">
             <div class="level-card lvl-border-1">
-                <h2>Level 1: Novice Village</h2>
-                <p>Introduction to programmatic fundamentals, loops structures, and computational math equations.</p>
-                <a href="{{ url_for('word_ninja') }}" class="btn-link">Enter Training</a>
+                <h2>Level 1: Beginner Ninja Village</h2>
+                <p>Learn the basics of spelling, easy words, and simple counting games to earn your first ninja headband!</p>
+                <a href="{{ url_for('word_ninja') }}" class="btn-link">Start Training</a>
             </div>
 
             <div class="level-card {% if not progress or progress.current_level < 2 %}lvl-locked{% else %}lvl-border-2{% endif %}">
                 <h2>Level 2: Ninja Academy</h2>
-                <p>Mastering Object-Oriented paradigms (OOPs Concepts), simple data tracking, and list schemas.</p>
+                <p>Build bigger words, solve fun math puzzles, and learn how to collect secret items like a pro ninja!</p>
                 {% if progress and progress.current_level >= 2 %}
-                    <a href="#" class="btn-link" style="background:#3b82f6;">Enter Training</a>
+                    <a href="#" class="btn-link" style="background:#3b82f6;">Start Training</a>
                 {% else %}
-                    <p class="lock-text">🔒 Requires Level 2</p>
+                    <p class="lock-text">🔒 Unlocks at Level 2</p>
                 {% endif %}
             </div>
 
             <div class="level-card {% if not progress or progress.current_level < 3 %}lvl-locked{% else %}lvl-border-3{% endif %}">
                 <h2>Level 3: Whispering Woods</h2>
-                <p>Advanced algorithmic problems, algorithmic efficiency complex trees, and system parameters.</p>
+                <p>Tackle clever brain teasers, solve tricky logic puzzles, and become a Master Ninja!</p>
                 {% if progress and progress.current_level >= 3 %}
-                    <a href="#" class="btn-link" style="background:#22c55e;">Enter Training</a>
+                    <a href="#" class="btn-link" style="background:#22c55e;">Start Training</a>
                 {% else %}
-                    <p class="lock-text">🔒 Requires Level 3</p>
+                    <p class="lock-text">🔒 Unlocks at Level 3</p>
                 {% endif %}
             </div>
         </section>
