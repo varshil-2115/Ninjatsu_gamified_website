@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Slice - Fun Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/math_slice.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🥷 NINJATSU</div>
+        <nav>
+            <a href="{{ url_for('homepage') }}">Home</a>
+            <a href="{{ url_for('explore_games') }}" class="active">Explore Games</a>
+            <a href="{{ url_for('start_learning') }}">Start Learning</a>
+            <a href="{{ url_for('rewards') }}">Rewards</a>
+            {% if session.get('username') %}
+                <a href="#">Hi, {{ session['username'] }}</a>
+                <a href="{{ url_for('logout') }}" style="color: #ef4444;">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="ninja-main">
+        <section style="width: 100%; max-width: 650px;">
+            
+            <!-- Game HUD / Score Info -->
+            <div class="game-hud">
+                <div>DOJO GAME: MATH SLICE</div>
+                <div style="color: #22c55e;">PRIZE: +10 STAR POINTS</div>
+            </div>
+
+            <div class="math-card">
+                <h3 style="margin-top: 0; font-size: 24px; color: #064e3b; margin-bottom: 15px;">
+                    NUMBER SLICE CHALLENGE 📐
+                </h3>
+
+                <!-- Centered Character GIF -->
+                <div class="gif-container">
+                    <img src="{{ url_for('static', filename='image/ninja.gif') }}" alt="Ninja Character">
+                </div>
+
+                <!-- Math Problem Display -->
+                <div id="math-problem">2 + 3 = ?</div>
+
+                <p id="feedback">Solve the math puzzle to slice through!</p>
+
+                <!-- Answer Choice Buttons -->
+                <div class="answer-buttons"></div>
+
+                <button id="next-problem-btn" class="hidden">
+                    NEXT MATH PUZZLE 🌟
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Victory Reward Popup -->
+    <div id="reward-popup" class="reward-popup hidden">
+        <div class="reward-box">
+            <h2 style="font-size: 26px; color: #064e3b; margin-bottom: 15px;">AWESOME MATH SKILLS! 🎉</h2>
+            <p style="font-size: 20px; color: #1f2937; margin-bottom: 25px;">
+                YOU WON: <span id="xpValue">+10 STAR POINTS</span>
+            </p>
+            <div class="reward-actions">
+                <a id="popup-home" class="btn-link" href="{{ url_for('homepage') }}" style="text-decoration: none; display: inline-block;">GAME MENU</a>
+                <button id="popup-replay">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Ninjatsu Dojo Studio. Made with magic for kids!
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/math_slice.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ninja_juice.js') }}"></script>
+</body>
+</html>
