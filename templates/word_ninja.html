@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ninjatsu – Word Ninja Playroom 🌟</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/global_ninja.css') }}">
+    <title>Word Puzzle Ninja - Fun Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/word_ninja.css') }}">
 </head>
 <body>
 
@@ -13,53 +13,75 @@
         <nav>
             <a href="{{ url_for('homepage') }}">Home</a>
             <a href="{{ url_for('explore_games') }}" class="active">Explore Games</a>
-            <a href="{{ url_for('start_learning') }}">Let's Learn! 🚀</a>
-            <a href="{{ url_for('rewards') }}">My Rewards 🏅</a>
+            <a href="{{ url_for('start_learning') }}">Start Learning</a>
+            <a href="{{ url_for('rewards') }}">Rewards</a>
             {% if session.get('username') %}
-                <a href="#" style="color: #db2777; font-weight: 700;">Hi, {{ session['username'] }} ✨</a>
-                <a href="{{ url_for('logout') }}" style="color: #f87171;">Logout</a>
+                <a href="#">Hi, {{ session['username'] }}</a>
+                <a href="{{ url_for('logout') }}" style="color: #ef4444;">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
             {% endif %}
         </nav>
     </header>
 
-    <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px;">
-        <section class="word-game" style="width: 100%;">
-            <div class="word-card">
-                <h2 style="margin-bottom: 10px; color: #1e3a8a;">Word Ninja Arena 🥷</h2>
-                <p style="color: #4b5563; font-size: 16px; margin-bottom: 25px;">Unscramble the letters to find the secret word!</p>
-                
-                <img id="hint-img" src="" alt="Hint" style="max-width: 150px; border-radius: 12px; margin-bottom: 15px; display: none;">
+    <main class="ninja-main">
+        <section style="width: 100%; max-width: 600px;">
+            
+            <!-- Game HUD / Score Info -->
+            <div class="game-hud">
+                <div>PUZZLE LEVEL: WORD NINJA</div>
+                <div style="color: #22c55e;">PRIZE: +10 STAR POINTS</div>
+            </div>
 
+            <div class="word-card">
+                <h3 style="margin-top: 0; font-size: 24px; color: #064e3b; margin-bottom: 15px;">
+                    WORD UNSCRAMBLE PUZZLE
+                </h3>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    <img id="hint-img" src="" alt="Hint Picture" style="display: none;">
+                </div>
+
+                <!-- Display Box for Letters -->
                 <div id="display-word"></div>
 
-                <div class="letter-buttons" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px;"></div>
+                <p id="feedback"></p>
 
-                <p id="feedback" style="font-weight: 700; font-size: 20px; margin-bottom: 25px; min-height: 30px;"></p>
+                <!-- Keyboard Letter Console -->
+                <div class="keyboard-console">
+                    <div style="font-size: 16px; color: #064e3b; margin-bottom: 12px; text-align: center; font-weight: bold;">
+                        TAP LETTERS TO SPELL THE WORD!
+                    </div>
+                    <div class="letter-buttons"></div>
+                </div>
 
-                <button id="submit-btn" class="btn btn-primary" style="margin: 0 auto; display: block; padding: 16px 40px; font-size: 20px;">
-                    Check My Word! ✨
+                <button id="submit-btn">
+                    CHECK ANSWER! 🌟
                 </button>
             </div>
         </section>
     </main>
 
-    <div id="reward-popup" class="reward-popup hidden" style="position: fixed; inset: 0; background: rgba(30, 27, 75, 0.6); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000;">
-        <div class="xp-box" style="border-color: #4ade80; background: #ffffff; padding: 40px; border-radius: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
-            <h2 style="color: #1e3a8a; margin-bottom: 10px; font-size: 28px;">🎉 Well Done, Superstar!</h2>
-            <p style="color: #4b5563; font-size: 18px; margin-bottom: 25px; font-weight: 500;">
-                Awesome job! You earned <span id="xpValue" style="color: #db2777; font-weight: 700; font-size: 24px;">+10 XP Points</span>! ⭐
+    <!-- Victory Reward Popup -->
+    <div id="reward-popup" class="reward-popup hidden">
+        <div class="reward-box">
+            <h2 style="font-size: 26px; color: #064e3b; margin-bottom: 15px;">GREAT JOB, NINJA! 🎉</h2>
+            <p style="font-size: 20px; color: #1f2937; margin-bottom: 25px;">
+                YOU WON: <span id="xpValue">+10 STAR POINTS</span>
             </p>
-            <div style="display: flex; gap: 15px; justify-content: center;">
-                <a id="popup-home" class="btn btn-secondary" href="{{ url_for('homepage') }}">Back Home</a>
-                <button id="popup-next" class="btn btn-primary" style="margin-right: 0;">Next Word 🚀</button>
+            <div class="reward-actions">
+                <a id="popup-home" class="btn-link" href="{{ url_for('homepage') }}" style="text-decoration: none; display: inline-block;">GAME MENU</a>
+                <button id="popup-next">NEXT PUZZLE</button>
             </div>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 Ninjatsu Dojo Studio. Built with love for future coders!
+        &copy; 2026 Ninjatsu Dojo Studio. Made with magic for kids!
     </footer>
 
     <script src="{{ url_for('static', filename='js/word_ninja.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ninja_juice.js') }}"></script>
 </body>
 </html>
